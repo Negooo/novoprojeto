@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria Cibersegurança Ofensiva - FASE FINAL</title>
+    <style>
+        /* ====================================
+           ESTILOS (CSS)
+           ==================================== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 6px rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            color: #007bff;
+            border-bottom: 4px solid #007bff;
+            padding-bottom: 15px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-top: 45px;
+            border-left: 6px solid #ffc107;
+            padding-left: 15px;
+            font-size: 1.8em;
+        }
+        h3 {
+            color: #555;
+            margin-top: 30px;
+            font-size: 1.4em;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+        .lesson-box {
+            background-color: #fcfcfc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: #d9534f;
+            font-weight: bold;
+        }
+        pre {
+            background-color: #2b2b2b;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .red-team-alert {
+            background-color: #ffdddd;
+            border-left: 5px solid #dc3545;
+            padding: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #dc3545;
+        }
+        .comptia-tip {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+            color: #155724;
+        }
+        
+        /* Controles de Bloqueio */
+        .module-section {
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.5s ease-in-out;
+        }
+        .locked-content {
+            filter: blur(4px);
+            pointer-events: none;
+            user-select: none;
+        }
+        .lock-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #dc3545;
+            font-size: 1.6em;
+            font-weight: bold;
+            z-index: 10;
+            border-radius: 8px;
+            border: 4px dashed #dc3545;
+            cursor: not-allowed;
+            padding: 20px;
+        }
+        .unlocked-section .lock-overlay {
+            display: none !important;
+        }
+        .unlocked-section .locked-content {
+            filter: none;
+            pointer-events: auto;
+            user-select: auto;
+        }
+
+        /* Quiz */
+        .quiz-area {
+            background-color: #e6f7ff;
+            border: 2px solid #007bff;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 8px;
+        }
+        .quiz-area h3 {
+            border-bottom: 2px solid #007bff;
+            color: #007bff;
+        }
+        .quiz-area label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .quiz-area label:hover {
+            background-color: #d4edda;
+        }
+        .quiz-area button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .quiz-area button:hover {
+            background-color: #1e7e34;
+        }
+        
+        /* Certificado */
+        .certificate {
+            background-color: #fff8e1;
+            border: 10px solid #ffd700;
+            padding: 50px;
+            margin: 50px auto;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            background-image: linear-gradient(135deg, #fefcea 0%, #f1da36 100%);
+        }
+        .certificate h2 {
+            color: #a37c00;
+            border-left: none;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .certificate p {
+            font-size: 1.2em;
+            color: #555;
+        }
+        .certificate .name {
+            font-size: 3em;
+            font-weight: 900;
+            color: #007bff;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .certificate .signature {
+            margin-top: 40px;
+            border-top: 2px solid #333;
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Mentoria: Cibersegurança Ofensiva (Para Márcia Lopes)</h1>
+        <div class="red-team-alert" style="text-align: center; background-color: #ffe5e5;">
+            ⚠️ **ATENÇÃO MÁRCIA:** O seu progresso é salvo no seu navegador! Complete os Quizzes para desbloquear a próxima fase.
+        </div>
+        
+        <div id="fase-1-1" class="module-section locked-content"> <div id="overlay-1-1" class="lock-overlay" style="display: none;">
+                🔒 MÓDULO 1.1 BLOQUEADO. A mentoria está pronta para começar!
+            </div>
+            <h2 style="color: #007bff;">MÓDULO 1.1 (Aulas 1-5) - OSINT e Reconhecimento Passivo</h2>
+            <p><strong>Aulas 1-5:</strong> Introdução à Kill Chain, Reconhecimento Passivo vs. Ativo, Google Hacking, Busca de E-mails/Contatos.</p>
+            
+            <div class="conteudo-principal">
+                <h3>O Conceito: Passivo vs. Ativo</h3>
+                <p>O reconhecimento passivo é a coleta de informações sem interagir diretamente com o alvo, minimizando a chance de detecção. O ativo envolve testes diretos (ex: varredura de portas). Na fase 1, focamos em ser invisíveis.</p>
+                
+                <h3>Técnica: Google Hacking (Dorks)</h3>
+                <p>Usamos operadores de busca avançados (dorks) para encontrar informações confidenciais expostas. **Conceito-Chave:** *Informação exposta é a falha humana, não a técnica.*</p>
+                <pre>site:alvosecreto.com filetype:pdf confidential</pre>
+                
+                <div class="quiz-area" id="quiz-1-1">
+                    <h3>❓ Quiz: Módulo 1.1</h3>
+                    <form id="form-quiz-1-1">
+                        <p>1. O que define o Reconhecimento Passivo na Kill Chain?</p>
+                        <label><input type="radio" name="q1" value="A"> Interação direta com o servidor alvo.</label><br>
+                        <label><input type="radio" name="q1" value="B"> Utilização de scanners Nmap para varredura de portas.</label><br>
+                        <label><input type="radio" name="q1" value="C"> Coleta de dados usando fontes públicas (OSINT) sem tocar no alvo.</label><br>
+                        
+                        <p>2. Qual é a Dork usada para buscar arquivos PDF em um domínio específico?</p>
+                        <label><input type="radio" name="q2" value="A"> search:site file:pdf</label><br>
+                        <label><input type="radio" name="q2" value="B"> site:[dominio] filetype:pdf</label><br>
+                        <label><input type="radio" name="q2" value="C"> filetype:pdf inurl:[dominio]</label><br>
+                    </form>
+                    <button onclick="submitQuiz('1.1')">Verificar Respostas e Desbloquear 1.2</button>
+                    <p id="resultado-1-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-2-1" class="module-section locked-content">
+            <div id="overlay-2-1" class="lock-overlay">
+                🔒 MÓDULO 2.1 BLOQUEADO. Conclua o Quiz da Fase 1.1 para continuar.
+            </div>
+            <h2 style="color: #FF5733;">MÓDULO 2.1 (Aulas 6-10) - Varredura e Enumeração (Ativo)</h2>
+            <p><strong>Aulas 6-10:</strong> Conceitos de Footprinting e Varredura Ativa, Uso do Nmap (varreduras Stealth/SYN), Diferença entre Portas Abertas/Filtradas.</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>A Transição: Ativo e Nmap</h3>
+                <p>Após o passivo, o Reconhecimento Ativo começa. O Nmap é nossa principal ferramenta. **Conceito-Chave:** *Varreduras Stealth (-sS) são mais discretas que a varredura TCP Connect (-sT), pois não completam o handshake de 3 vias.*</p>
+                
+                <h3>Comando-Chave: Varredura de Portas</h3>
+                <p>O comando abaixo faz uma varredura SYN (stealth) rápida nas 1000 portas mais comuns no alvo.</p>
+                <pre>nmap -sS -p- [IP do Alvo]</pre>
+
+                <div class="quiz-area" id="quiz-2-1">
+                    <h3>❓ Quiz: Módulo 2.1</h3>
+                    <form id="form-quiz-2-1">
+                        <p>1. Qual flag do Nmap realiza uma varredura Stealth (SYN)?</p>
+                        <label><input type="radio" name="q1" value="A"> -sT</label><br>
+                        <label><input type="radio" name="q1" value="B"> -sU</label><br>
+                        <label><input type="radio" name="q1" value="C"> -sS</label><br>
+                        
+                        <p>2. Qual o significado de uma porta como "Filtrada" (Filtered) no Nmap?</p>
+                        <label><input type="radio" name="q2" value="A"> A porta está aberta e pronta para uso.</label><br>
+                        <label><input type="radio" name="q2" value="B"> O firewall está bloqueando o pacote, dificultando determinar o estado.</label><br>
+                        <label><input type="radio" name="q2" value="C"> A porta está fechada, mas responde ativamente à tentativa de conexão.</label><br>
+                    </form>
+                    <button onclick="submitQuiz('2.1')">Verificar Respostas e Desbloquear 3.1</button>
+                    <p id="resultado-2-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-3-1" class="module-section locked-content">
+            <div id="overlay-3-1" class="lock-overlay">
+                🔒 MÓDULO 3.1 BLOQUEADO. Conclua o Quiz da Fase 2.1 para continuar.
+            </div>
+            <h2 style="color: #9900cc;">MÓDULO 3.1 (Aulas 11-15) - Vulnerabilidade Web: SQL Injection</h2>
+            <p><strong>Aulas 11-15:</strong> Análise de Vulnerabilidades, O que é Exploit e PoC, Introdução ao SQL Injection (SQLi), Tipos de SQLi (Error/Blind).</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>O Conceito: Vulnerabilidade vs. Exploit</h3>
+                <p>Uma **Vulnerabilidade** é a falha no código ou configuração (Ex: O site confia na entrada do usuário). Um **Exploit** é o código que abusa dessa falha para causar um resultado indesejado (Ex: Obter dados ou um Shell).</p>
+                
+                <h3>Técnica: SQL Injection (O Ataque Lógico)</h3>
+                <p>SQLi acontece quando o alvo usa uma string de entrada do usuário diretamente em uma consulta SQL. O payload <code>' OR 1=1 --</code> é o clássico para ignorar a autenticação. **Conceito-Chave:** *Estamos enganando o banco de dados.*</p>
+                
+                <div class="quiz-area" id="quiz-3-1">
+                    <h3>❓ Quiz: Módulo 3.1</h3>
+                    <form id="form-quiz-3-1">
+                        <p>1. Qual o termo para o código que utiliza uma falha (vulnerabilidade) para um resultado malicioso?</p>
+                        <label><input type="radio" name="q1" value="A"> Payload</label><br>
+                        <label><input type="radio" name="q1" value="B"> Exploit</label><br>
+                        <label><input type="radio" name="q1" value="C"> Backdoor</label><br>
+                        
+                        <p>2. Qual o propósito do payload <code>' OR 1=1 --</code> em um campo de login vulnerável?</p>
+                        <label><input type="radio" name="q2" value="A"> Inserir um novo usuário no banco de dados.</label><br>
+                        <label><input type="radio" name="q2" value="B"> Fazer a consulta WHERE sempre ser verdadeira, ignorando a senha.</label><br>
+                        <label><input type="radio" name="q2" value="C"> Excluir a tabela de usuários.</label><br>
+                    </form>
+                    <button onclick="submitQuiz('3.1')">Verificar Respostas e Desbloquear 4.1</button>
+                    <p id="resultado-3-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-4-1" class="module-section locked-content">
+            <div id="overlay-4-1" class="lock-overlay">
+                🔒 MÓDULO 4.1 BLOQUEADO. Conclua o Quiz da Fase 3.1 para continuar.
+            </div>
+            <h2 style="color: #e6b800;">MÓDULO 4.1 (Aulas 16-20) - Estabelecendo a Cabeça de Praia (Reverse Shell)</h2>
+            <p><strong>Aulas 16-20:</strong> Conceito de C2 (Command and Control), Mecânica do Reverse Shell, Netcat como Listener, Shells em Python/Bash.</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>O Conceito: Reverse Shell e C2</h3>
+                <p>O **Reverse Shell** é o ponto de virada: é quando a máquina alvo (vítima) se conecta de volta para a nossa máquina (atacante), nos dando um terminal de comando. Isso é a "cabeça de praia" e a base para a comunicação C2. **Conceito-Chave:** *O alvo inicia a conexão, contornando firewalls de entrada.*</p>
+                
+                <h3>Técnica: Configurando o Listener</h3>
+                <p>Antes de enviar o Shell, sua máquina precisa estar escutando em uma porta. Usamos o Netcat (nc) para isso.</p>
+                <pre># Na máquina do Atacante (Listener - Porta 4444)
+nc -lvnp 4444</pre>
+                
+                <div class="quiz-area" id="quiz-4-1">
+                    <h3>❓ Quiz: Módulo 4.1</h3>
+                    <form id="form-quiz-4-1">
+                        <p>1. Qual o principal benefício de usar um Reverse Shell em vez de um Bind Shell?</p>
+                        <label><input type="radio" name="q1" value="A"> Ele é sempre mais rápido.</label><br>
+                        <label><input type="radio" name="q1" value="B"> Ele contorna firewalls que bloqueiam conexões de entrada.</label><br>
+                        <label><input type="radio" name="q1" value="C"> Ele funciona apenas em sistemas Windows.</label><br>
+                        
+                        <p>2. Qual comando é usado para configurar um listener Netcat (nc) na porta 9001?</p>
+                        <label><input type="radio" name="q2" value="A"> nc -l 9001 -s</label><br>
+                        <label><input type="radio" name="q2" value="B"> nc -lvnp 9001</label><br>
+                        <label><input type="radio" name="q2" value="C"> nc -listen --port 9001</label><br>
+                    </form>
+                    <button onclick="submitQuiz('4.1')">Verificar Respostas e Desbloquear 5.1</button>
+                    <p id="resultado-4-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-5-1" class="module-section locked-content">
+            <div id="overlay-5-1" class="lock-overlay">
+                🔒 MÓDULO 5.1 BLOQUEADO. Conclua o Quiz da Fase 4.1 para continuar.
+            </div>
+            <h2 style="color: #17a2b8;">MÓDULO 5.1 (Aulas 21-25) - Escalonamento de Privilégios (Linux)</h2>
+            <p><strong>Aulas 21-25:</strong> Enumeração Local, Uso do LinPEAS, SUID/GUID como Vetor, Exploração de arquivos <code>/etc/passwd</code>.</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>O Conceito: Necessidade do Root</h3>
+                <p>Quase sempre entramos como um usuário de baixo privilégio. O objetivo é alcançar o **ROOT** (Linux) ou **SYSTEM** (Windows). **Conceito-Chave:** *Privilégios elevam o impacto e permitem limpar rastros.*</p>
+                
+                <h3>Técnica: SUID e Vetores de Execução</h3>
+                <p>Arquivos com o bit SUID setado (<code>-rwsr-xr-x</code>) permitem que qualquer usuário os execute com as permissões do proprietário, que geralmente é o *root*. O comando <code>find</code> é usado para listar binários SUID.</p>
+                <pre>find / -perm -u=s -type f 2>/dev/null</pre>
+                
+                <div class="quiz-area" id="quiz-5-1">
+                    <h3>❓ Quiz: Módulo 5.1</h3>
+                    <form id="form-quiz-5-1">
+                        <p>1. Qual ferramenta é comumente usada para automação da Enumeração Local em sistemas Linux?</p>
+                        <label><input type="radio" name="q1" value="A"> WinPEAS</label><br>
+                        <label><input type="radio" name="q1" value="B"> LinPEAS</label><br>
+                        <label><input type="radio" name="q1" value="C"> PowerView</label><br>
+                        
+                        <p>2. O que o bit SUID em um arquivo permite ao usuário comum?</p>
+                        <label><input type="radio" name="q2" value="A"> Acessar a senha do root no arquivo /etc/shadow.</label><br>
+                        <label><input type="radio" name="q2" value="B"> Executar o arquivo com os privilégios do proprietário.</label><br>
+                        <label><input type="radio" name="q2" value="C"> Sobrescrever o conteúdo do arquivo.</label><br>
+                    </form>
+                    <button onclick="submitQuiz('5.1')">Verificar Respostas e Desbloquear 6.1</button>
+                    <p id="resultado-5-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-6-1" class="module-section locked-content">
+            <div id="overlay-6-1" class="lock-overlay">
+                🔒 MÓDULO 6.1 BLOQUEADO. Conclua o Quiz da Fase 5.1 para continuar.
+            </div>
+            <h2 style="color: #6610f2;">MÓDULO 6.1 (Aulas 26-30) - Escalonamento de Privilégios (Windows)</h2>
+            <p><strong>Aulas 26-30:</strong> Enumeração Local em Windows (WinPEAS), Path Unquoted Service, AutoRuns, Serviços Vulneráveis.</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>O Conceito: Path Unquoted Service</h3>
+                <p>No Windows, se um serviço for executado por um caminho que não está entre aspas (Ex: <code>C:\Program Files\App\Service.exe</code>), o Windows tenta executar o primeiro espaço. Se pudermos escrever em <code>C:\Program.exe</code>, escalamos privilégio. **Conceito-Chave:** *Explorar como o Windows interpreta o caminho de execução.*</p>
+                
+                <h3>Técnica: Listando Serviços Suspeitos</h3>
+                <p>O comando <code>wmic</code> ou <code>Get-CimInstance</code> (PowerShell) é usado para listar os caminhos de execução dos serviços em busca de espaços sem aspas.</p>
+                <pre>wmic service get name,displayname,pathname,startmode | findstr /i "auto" | findstr /i /v "c:\windows\\"</pre>
+
+                <div class="quiz-area" id="quiz-6-1">
+                    <h3>❓ Quiz: Módulo 6.1</h3>
+                    <form id="form-quiz-6-1">
+                        <p>1. Qual ferramenta é comumente usada para automação da Enumeração Local em sistemas Windows?</p>
+                        <label><input type="radio" name="q1" value="A"> LinPEAS</label><br>
+                        <label><input type="radio" name="q1" value="B"> WinPEAS</label><br>
+                        <label><input type="radio" name="q1" value="C"> Searchsploit</label><br>
+                        
+                        <p>2. Qual a vulnerabilidade que ocorre quando um serviço do Windows tem um caminho de arquivo com espaços e sem aspas?</p>
+                        <label><input type="radio" name="q2" value="A"> SUID Abuse</label><br>
+                        <label><input type="radio" name="q2" value="B"> Path Unquoted Service</label><br>
+                        <label><input type="radio" name="q2" value="C"> SMB Relay</label><br>
+                    </form>
+                    <button onclick="submitQuiz('6.1')">Verificar Respostas e Desbloquear 7.1</button>
+                    <p id="resultado-6-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-7-1" class="module-section locked-content">
+            <div id="overlay-7-1" class="lock-overlay">
+                🔒 MÓDULO 7.1 BLOQUEADO. Conclua o Quiz da Fase 6.1 para continuar.
+            </div>
+            <h2 style="color: #fd7e14;">MÓDULO 7.1 (Aulas 31-35) - Persistência (Mecanismos Furtivos)</h2>
+            <p><strong>Aulas 31-35:</strong> CronJobs e rc.local (Linux), Registry e Schtasks (Windows), O objetivo de um Backdoor Persistente.</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>O Conceito: Garantindo o Acesso</h3>
+                <p>Persistência significa garantir que nosso acesso (Reverse Shell, C2) seja mantido mesmo após a vítima reiniciar o sistema ou o nosso ataque original falhar. **Conceito-Chave:** *Um Red Team de sucesso não entra apenas uma vez, ele fica.*</p>
+                
+                <h3>Técnica: Agendamento de Tarefas Furtivas</h3>
+                <p>No Linux, um <code>cronjob</code> malicioso ou a injeção em <code>/etc/rc.local</code> pode garantir a reexecução do nosso payload (Reverse Shell). No Windows, o <code>schtasks</code> ou entradas no Registro são vitais.</p>
+                <pre># Windows: Agendar a re-execução do nosso binário malicioso
+schtasks /create /tn "MicrosoftUpdateService" /tr C:\Temp\backdoor.exe /sc once /st 09:00 /ru System</pre>
+
+                <div class="quiz-area" id="quiz-7-1">
+                    <h3>❓ Quiz: Módulo 7.1</h3>
+                    <form id="form-quiz-7-1">
+                        <p>1. Qual o principal objetivo da fase de Persistência na Kill Chain?</p>
+                        <label><input type="radio" name="q1" value="A"> Roubar as senhas do sistema.</label><br>
+                        <label><input type="radio" name="q1" value="B"> Manter o acesso à máquina após um reboot ou falha do shell.</label><br>
+                        <label><input type="radio" name="q1" value="C"> Escalonar privilégios para root.</label><br>
+                        
+                        <p>2. Qual mecanismo é usado no Linux para agendar a execução de um comando em intervalos regulares (como um Reverse Shell diário)?</p>
+                        <label><input type="radio" name="q2" value="A"> rc.local</label><br>
+                        <label><input type="radio" name="q2" value="B"> /etc/init.d</label><br>
+                        <label><input type="radio" name="q2" value="C"> CronJobs</label><br>
+                    </form>
+                    <button onclick="submitQuiz('7.1')">Verificar Respostas e Desbloquear 8.1</button>
+                    <p id="resultado-7-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-8-1" class="module-section locked-content">
+            <div id="overlay-8-1" class="lock-overlay">
+                🔒 MÓDULO 8.1 BLOQUEADO. Conclua o Quiz da Fase 7.1 para continuar.
+            </div>
+            <h2 style="color: #6c757d;">MÓDULO 8.1 (Aulas 36-40) - Credenciais, Movimentação e Exfiltração</h2>
+            <p><strong>Aulas 36-40:</strong> Credenciais (LSASS/Mimikatz), Mov. Lateral (Pass-the-Hash/Ticket), Exfiltração Furtiva (DNS Tunneling).</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>O Conceito: Credenciais e Mov. Lateral</h3>
+                <p>A **Movimentação Lateral** é o ato de usar a máquina comprometida (A) para saltar para outra máquina (B) na mesma rede. Isso geralmente é feito roubando credenciais em *hash* ou *tickets* (Ex: Mimikatz no Windows LSASS) e usando técnicas como **Pass-the-Hash (PtH)**. **Conceito-Chave:** *Nunca use a senha, use o hash ou ticket.*</p>
+                
+                <h3>Técnica: Exfiltração Furtiva (DNS Tunneling)</h3>
+                <p>O Firewall pode bloquear HTTP/FTP, mas raramente bloqueia o DNS. O **DNS Tunneling** codifica os dados que queremos roubar (Ex: <code>senha123.dados.meuc2.com</code>) e os envia através de consultas DNS legítimas. **Conceito-Chave:** *Usar protocolos permitidos para dados não autorizados.*</p>
+                
+                <div class="quiz-area" id="quiz-8-1">
+                    <h3>❓ Quiz: Módulo 8.1</h3>
+                    <form id="form-quiz-8-1">
+                        <p>1. Qual ferramenta é tipicamente usada no Windows para extrair credenciais do processo LSASS?</p>
+                        <label><input type="radio" name="q1" value="A"> LinPEAS</label><br>
+                        <label><input type="radio" name="q1" value="B"> Mimikatz</label><br>
+                        <label><input type="radio" name="q1" value="C"> Netcat</label><br>
+                        
+                        <p>2. A técnica de "Pass-the-Hash" (PtH) é usada na Movimentação Lateral para:</p>
+                        <label><input type="radio" name="q2" value="A"> Acessar a máquina alvo usando a senha em texto claro.</label><br>
+                        <label><input type="radio" name="q2" value="B"> Autenticar-se em outra máquina usando o hash de senha roubado.</label><br>
+                        <label><input type="radio" name="q2" value="C"> Exfiltrar dados via HTTP.</label><br>
+                    </form>
+                    <button onclick="submitQuiz('8.1')">Verificar Respostas e Desbloquear 9.1</button>
+                    <p id="resultado-8-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-9-1" class="module-section locked-content">
+            <div id="overlay-9-1" class="lock-overlay">
+                🔒 MÓDULO 9.1 BLOQUEADO. Conclua o Quiz da Fase 8.1 para continuar.
+            </div>
+            <h2 style="color: #007bff;">MÓDULO 9.1 (Aulas 41-45) - Limpeza de Rastros e Relatório Estratégico</h2>
+            <p><strong>Aulas 41-45:</strong> Limpeza de Logs (wevtutil, bash_history), Operações de Segurança (OPSEC), Mapeamento MITRE ATT&CK e Sumário Executivo.</p>
+            
+            <div class="conteudo-principal locked-content">
+                <h3>O Conceito: Limpeza de Rastros (OPSEC)</h3>
+                <p>Nossa OPSEC (Security of Operations) exige que não sejamos detectados, mesmo após a operação. **Limpar logs** é crucial, mas deve ser feito com inteligência. No Windows, comandos como <code>wevtutil</code> podem apagar logs de eventos específicos.</p>
+                <pre>wevtutil cl System   # Limpa o log do Sistema no Windows</pre>
+                
+                <h3>Técnica: O Relatório e o MITRE ATT&CK</h3>
+                <p>O valor do Red Team está no Relatório. O **Sumário Executivo** é para o C-Level (impacto financeiro). O **Mapeamento MITRE ATT&CK** categoriza nossas ações (Táticas e Técnicas) para o Blue Team saber como melhorar a defesa. **Conceito-Chave:** *Traduza a técnica em risco de negócio.*</p>
+                
+                <div class="quiz-area" id="quiz-9-1">
+                    <h3>❓ Quiz: Módulo 9.1</h3>
+                    <form id="form-quiz-9-1">
+                        <p>1. Qual seção do Relatório Final deve focar no impacto financeiro e ser destinada ao C-Level (Executivos)?</p>
+                        <label><input type="radio" name="q1" value="A"> Análise Técnica Detalhada</label><br>
+                        <label><input type="radio" name="q1" value="B"> Mapeamento MITRE ATT&CK</label><br>
+                        <label><input type="radio" name="q1" value="C"> Sumário Executivo</label><br>
+                        
+                        <p>2. Qual framework categoriza as ações ofensivas (como Persistência ou Exfiltração) para auxiliar a defesa?</p>
+                        <label><input type="radio" name="q2" value="A"> OWASP Top 10</label><br>
+                        <label><input type="radio" name="q2" value="B"> MITRE ATT&CK</label><br>
+                        <label><input type="radio" name="q2" value="C"> CVSS Score</label><br>
+                    </form>
+                    <button onclick="submitQuiz('9.1')">Verificar Respostas e Desbloquear o Grande Desafio (10.1)</button>
+                    <p id="resultado-9-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+
+        <div id="fase-10-1" class="module-section locked-content">
+            <div id="overlay-10-1" class="lock-overlay">
+                🔒 MÓDULO 10.1 BLOQUEADO. Conclua o Quiz da Fase 9.1 para iniciar o GRANDE DESAFIO FINAL.
+            </div>
+            
+            <h2 style="color: #FF8C00;">MÓDULO 10.1: O Grande Desafio (Simulação Final de Profissional)</h2>
+            
+            <div class="conteudo-principal locked-content">
+                <div class="red-team-alert" style="background-color: #fff3cd; border-color: #ffc107; color: #856404;">
+                    🏆 **REVISÃO TOTAL:** Este Quiz cobre os conceitos de TODA a Kill Chain. 100% de acerto é obrigatório para a Certificação.
+                </div>
+                
+                <div class="quiz-area" id="quiz-10-1">
+                    <h3>❓ Quiz Final: Módulo 10.1 (Revisão da Kill Chain Completa)</h3>
+                    <form id="form-quiz-10-1">
+                        <p>1. (Mód. 1.1) Qual tipo de reconhecimento é menos provável de ser detectado pela equipe de defesa (Blue Team)?</p>
+                        <label><input type="radio" name="q1" value="A"> Varredura Nmap SYN (-sS)</label><br>
+                        <label><input type="radio" name="q1" value="B"> OSINT (Google Hacking)</label><br>
+                        <label><input type="radio" name="q1" value="C"> Bruteforce em SSH</label><br>
+                        
+                        <p>2. (Mód. 2.1) Qual é o principal protocolo usado na Varredura Stealth (Nmap -sS)?</p>
+                        <label><input type="radio" name="q2" value="A"> UDP</label><br>
+                        <label><input type="radio" name="q2" value="B"> TCP</label><br>
+                        <label><input type="radio" name="q2" value="C"> ICMP</label><br>
+
+                        <p>3. (Mód. 3.1) Qual dos seguintes é um exemplo de Vulnerabilidade, e não de Exploit?</p>
+                        <label><input type="radio" name="q3" value="A"> O comando <code>nc -lvnp</code></label><br>
+                        <label><input type="radio" name="q3" value="B"> Um campo de login que não valida a entrada do usuário</label><br>
+                        <label><input type="radio" name="q3" value="C"> O payload <code>' OR 1=1 --</code></label><br>
+
+                        <p>4. (Mód. 4.1) Por que um Reverse Shell é preferido a um Bind Shell em ambientes corporativos?</p>
+                        <label><input type="radio" name="q4" value="A"> É mais rápido.</label><br>
+                        <label><input type="radio" name="q4" value="B"> O alvo inicia a conexão, contornando a maioria dos firewalls de borda.</label><br>
+                        <label><input type="radio" name="q4" value="C"> Requer privilégios de root.</label><br>
+
+                        <p>5. (Mód. 5.1/6.1) Atingir o privilégio **SYSTEM** é o objetivo em qual sistema operacional?</p>
+                        <label><input type="radio" name="q5" value="A"> Linux</label><br>
+                        <label><input type="radio" name="q5" value="B"> Windows</label><br>
+                        <label><input type="radio" name="q5" value="C"> MacOS</label><br>
+
+                        <p>6. (Mód. 5.1) O que o comando <code>find / -perm -u=s -type f</code> está procurando em um sistema Linux?</p>
+                        <label><input type="radio" name="q6" value="A"> Arquivos de configuração do sistema.</label><br>
+                        <label><input type="radio" name="q6" value="B"> Binários que possuem o bit SUID setado (potenciais vetores de escalonamento).</label><br>
+                        <label><input type="radio" name="q6" value="C"> Arquivos do histórico de comandos.</label><br>
+
+                        <p>7. (Mód. 7.1) Qual técnica de persistência envolve a adição de um comando para re-executar um Reverse Shell após cada reboot do Windows?</p>
+                        <label><input type="radio" name="q7" value="A"> CronJob</label><br>
+                        <label><input type="radio" name="q7" value="B"> Schtasks /create</label><br>
+                        <label><input type="radio" name="q7" value="C"> SUID bit set</label><br>
+
+                        <p>8. (Mód. 8.1) O que é **DNS Tunneling**?</p>
+                        <label><input type="radio" name="q8" value="A"> Uma forma rápida de roubar senhas HTTP.</label><br>
+                        <label><input type="radio" name="q8" value="B"> Exfiltração de dados através de consultas DNS (protocolo geralmente permitido), codificando os dados no subdomínio.</label><br>
+                        <label><input type="radio" name="q8" value="C"> Um tipo de ataque de negação de serviço.</label><br>
+
+                        <p>9. (Mód. 8.1) A **Movimentação Lateral** é a transição de:</p>
+                        <label><input type="radio" name="q9" value="A"> Um usuário de baixo para um de alto privilégio.</label><br>
+                        <label><input type="radio" name="q9" value="B"> Uma máquina comprometida para outra máquina na rede.</label><br>
+                        <label><input type="radio" name="q9" value="C"> A fase de Reconhecimento para a de Exploração.</label><br>
+
+                        <p>10. (Mód. 9.1) Qual a finalidade de mapear as ações de um ataque usando o framework **MITRE ATT&CK**?</p>
+                        <label><input type="radio" name="q10" value="A"> Para facilitar a escrita do Sumário Executivo.</label><br>
+                        <label><input type="radio" name="q10" value="B"> Para categorizar as técnicas usadas e fornecer ao Blue Team (defesa) informações acionáveis sobre como se defender.</label><br>
+                        <label><input type="radio" name="q10" value="C"> Para apagar os logs de eventos mais rapidamente.</label><br>
+                    </form>
+                    <button onclick="submitQuiz('10.1')">Verificar Respostas e Concluir a Jornada Profissional</button>
+                    <p id="resultado-10-1" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fase-pos-mentoria" class="module-section locked-content">
+            <div id="overlay-pos-mentoria" class="lock-overlay">
+                🌟 MENTORIA CONCLUÍDA! Parabéns, Márcia! Seu Certificado e Guia de Lucro te esperam!
+            </div>
+            
+            <h2 style="color: #28a745;">PÓS-MENTORIA: Certificação e Estratégia de Mercado</h2>
+
+            <div class="conteudo-principal locked-content">
+                
+                <div class="certificate">
+                    <h2>CERTIFICADO DE ELITE</h2>
+                    <p>Concedido a</p>
+                    <p class="name">MÁRCIA LOPES</p>
+                    <p>Pela conclusão, com excelência e 100% de aproveitamento, na</p>
+                    <p style="font-size: 1.5em; font-weight: bold; color: #a37c00;">MENTORIA COMPLETA EM CIBERSEGURANÇA OFENSIVA E RED TEAM</p>
+                    <p>Demonstrando domínio da Kill Chain Completa, da OSINT ao Relatório Estratégico.</p>
+                    <div class="signature">Mestre Edipo Lopes (Seu Mentor)</div>
+                </div>
+                
+                <hr>
+
+                <div id="guia-de-mercado" class="lesson-box" style="background-color: #f7f9ff; border-left: 5px solid #007bff;">
+                    <h3>📈 Guia Pós-Mentoria: Convertendo Conhecimento em Lucro Imediato</h3>
+                    <p>**Márcia, o conhecimento é seu Capital.** Sua missão agora é transformá-lo em **Prova de Valor** para o mercado. Você está pronta para os seguintes caminhos:</p>
+                    
+                    <ol>
+                        <li>**Alvo 1: Empregos Formais (Penetration Tester Jr/Pleno)**
+                            <ul>
+                                <li>**Ação:** Refine seu CV com base nos termos exatos que você dominou (Ex: "Mapeamento MITRE ATT&CK", "Evasion Fileless", "Movimentação Lateral PtH/PtT").</li>
+                                <li>**Diferencial:** Use o conhecimento do **Módulo 9.1 (Relatório)** para estruturar respostas em entrevistas com a mentalidade de consultora estratégica, não apenas técnica.</li>
+                            </ul>
+                        </li>
+                        <li>**Alvo 2: Bug Bounty e Freelance (Renda Rápida)**
+                            <ul>
+                                <li>**Ação:** Registre-se em plataformas (HackerOne, Bugcrowd). Comece focando em alvos com escopo em **Reconhecimento (Módulo 1.1-1.4)** e **Vulnerabilidades Web (Módulo 2.1)**.</li>
+                                <li>**Foco:** O conhecimento de *Shell Reversa* e *Transferência de Arquivos* é 100% aplicável para validar a prova de conceito (PoC) de seus achados.</li>
+                            </ul>
+                        </li>
+                        <li>**Alvo 3: Consultoria Estratégica (Maior Valor)**
+                            <ul>
+                                <li>**Ação:** Crie um **Estudo de Caso** detalhado a partir do seu `index.html`. Pegue um módulo (Ex: Persistência) e detalhe o "Achado, Impacto e Remediação (Módulo 9.1)".</li>
+                                <li>**Venda:** Venda seu serviço como "Especialista em Avaliação de Risco Estratégico baseado no MITRE ATT&CK", cobrando mais por análise e documentação do que por simples escaneamento.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <p class="comptia-tip">
+                        💡 **Sua Tarefa Final (Portfólio):** Pegue o conteúdo de **4 Módulos** e crie 4 documentos curtos (1 página) no formato: **"Técnica Explorada, Risco de Negócio, Solução de Defesa (Para o Blue Team)"**. Este é seu portfólio de elite.
+                    </p>
+                </div>
+
+                <p style="font-weight: bold; text-align: center; color: #dc3545; margin-top: 40px;">
+                    MÁRCIA LOPES: Você não é apenas uma *hacker*. Você é uma **Consultora de Cibersegurança Ofensiva**. Vá e conquiste o mercado.
+                </p>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        /* ================================================================
+           JAVASCRIPT (LÓGICA DO QUIZ E PROGRESSO) - Versão Corrigida
+           ================================================================ */
+        
+        // Configuração das Respostas Corretas para todos os Quizzes
+        const QUIZ_ANSWERS = {
+            '1.1': { q1: 'C', q2: 'B' },
+            '2.1': { q1: 'C', q2: 'B' },
+            '3.1': { q1: 'B', q2: 'B' },
+            '4.1': { q1: 'B', q2: 'B' },
+            '5.1': { q1: 'B', q2: 'B' },
+            '6.1': { q1: 'B', q2: 'B' },
+            '7.1': { q1: 'B', q2: 'C' },
+            '8.1': { q1: 'B', q2: 'B' },
+            '9.1': { q1: 'C', q2: 'B' },
+            // Respostas do Quiz Final (10.1)
+            '10.1': { q1: 'B', q2: 'B', q3: 'B', q4: 'B', q5: 'B', q6: 'B', q7: 'B', q8: 'B', q9: 'B', q10: 'B' } 
+        };
+
+        // Mapeamento da progressão (Qual fase desbloqueia qual)
+        const PROXIMA_FASE = {
+            '1.1': 'fase-2-1',
+            '2.1': 'fase-3-1',
+            '3.1': 'fase-4-1',
+            '4.1': 'fase-5-1',
+            '5.1': 'fase-6-1',
+            '6.1': 'fase-7-1',
+            '7.1': 'fase-8-1',
+            '8.1': 'fase-9-1',
+            '9.1': 'fase-10-1',
+            '10.1': 'fase-pos-mentoria'
+        };
+
+        // Função para remover o bloqueio visual
+        function unlockFase(faseId) {
+            const faseElement = document.getElementById(faseId);
+            if (faseElement) {
+                faseElement.classList.remove('locked-content');
+                faseElement.classList.add('unlocked-section');
+                // Remove a sobreposição do cadeado
+                const overlayIdSuffix = faseId.split('-').slice(1).join('-');
+                const overlay = document.getElementById(`overlay-${overlayIdSuffix}`);
+                if (overlay) overlay.style.display = 'none';
+                
+                // Também desbloqueia o conteúdo interno
+                const innerContent = faseElement.querySelector('.conteudo-principal');
+                if(innerContent) {
+                    innerContent.classList.remove('locked-content');
+                }
+            }
+        }
+
+        // Função que verifica o progresso no Local Storage ao carregar a página
+        function loadProgress() {
+            // Desbloqueia 1.1 automaticamente, é a fase inicial
+            unlockFase('fase-1-1'); 
+            
+            // Verifica o progresso e desbloqueia as fases completadas
+            const fases = ['1.1', '2.1', '3.1', '4.1', '5.1', '6.1', '7.1', '8.1', '9.1', '10.1'];
+            
+            for (let i = 0; i < fases.length; i++) {
+                const currentFaseKey = fases[i];
+                const isCompleted = localStorage.getItem(`mentoria_${currentFaseKey}_completed`);
+                
+                if (isCompleted === 'true') {
+                    const proximaFaseKey = fases[i + 1];
+                    if (proximaFaseKey) {
+                        const proximaFaseId = PROXIMA_FASE[currentFaseKey];
+                        if (proximaFaseId) {
+                            unlockFase(proximaFaseId);
+                        }
+                    } else if (currentFaseKey === '10.1') {
+                        // Desbloqueia a pós-mentoria se 10.1 estiver completa
+                        unlockFase(PROXIMA_FASE['10.1']);
+                    }
+                } else {
+                    // Se uma fase não estiver completa, paramos o desbloqueio sequencial
+                    break;
+                }
+            }
+        }
+
+        // Função principal chamada pelo botão do Quiz
+        function submitQuiz(faseId) {
+            const form = document.getElementById(`form-quiz-${faseId}`);
+            const resultadoElement = document.getElementById(`resultado-${faseId}`);
+            const respostasCorretas = QUIZ_ANSWERS[faseId];
+            
+            if (!form || !respostasCorretas) {
+                 resultadoElement.style.color = '#dc3545';
+                 resultadoElement.innerHTML = `❌ Erro: Formulário ou Respostas não encontradas para ${faseId}.`;
+                 return;
+            }
+            
+            let acertos = 0;
+            let totalPerguntas = Object.keys(respostasCorretas).length;
+
+            for (const pergunta in respostasCorretas) {
+                const selected = form.elements[pergunta] ? form.elements[pergunta].value : null;
+                if (selected === respostasCorretas[pergunta]) {
+                    acertos++;
+                }
+            }
+
+            const pontuacao = (acertos / totalPerguntas) * 100;
+
+            if (pontuacao === 100) {
+                resultadoElement.style.color = '#28a745';
+                resultadoElement.innerHTML = `✅ **Sucesso!** Pontuação: ${pontuacao.toFixed(0)}%. Respostas Corretas: ${acertos}/${totalPerguntas}.`;
+
+                // Salva o progresso
+                localStorage.setItem(`mentoria_${faseId}_completed`, 'true');
+                
+                const proximaFaseId = PROXIMA_FASE[faseId];
+                if (proximaFaseId) {
+                    setTimeout(() => {
+                        unlockFase(proximaFaseId);
+                        const proximaFaseElement = document.getElementById(proximaFaseId);
+                        if (proximaFaseElement) {
+                            proximaFaseElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 1500);
+                }
+                
+            } else {
+                resultadoElement.style.color = '#dc3545';
+                resultadoElement.innerHTML = `❌ **Falha!** Pontuação: ${pontuacao.toFixed(0)}%. Respostas Corretas: ${acertos}/${totalPerguntas}. Revise os conceitos e tente novamente.`;
+                localStorage.setItem(`mentoria_${faseId}_completed`, 'false');
+            }
+        }
+
+        // Inicialização do sistema quando a página carrega
+        window.onload = function() {
+            loadProgress();
+        };
+    </script>
+</body>
+</html>
